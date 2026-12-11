@@ -1,3 +1,4 @@
+import { Team } from "./Team";
 import React, { useState, useEffect } from 'react'
 import { Header, Trace } from './Stage'
 import { ArrowUpRight, ArrowRight } from './icons'
@@ -45,12 +46,12 @@ function sectionsFor(path, rows) {
       label === 'Records and system fit'
         ? 'records'
         : path === '/about' && i === 2
-          ? 'team'
+          ? 'review-context'
           : path === '/results' && i === 1
             ? 'feedback'
             : 'part-' + (i + 1)
     const [prefix, subject, note] = label.split(' · ')
-    const title = subject || label || (id === 'team' ? 'Who’s at the table?' : 'Using the preview')
+    const title = subject || label || (id === 'review-context' ? 'Who’s at the table?' : 'Using the preview')
     const category = subject
       ? [prefix, note].filter(Boolean).join(' / ')
       : path === '/solutions'
@@ -269,7 +270,7 @@ export function Page({ path, open, bench, Inquiry, Signin, paused }) {
                       id={id}
                       className={path === '/pricing' && i < 2 ? 'scope' : undefined}
                     >
-                      {id === 'team' && (
+                      {id === 'review-context' && (
                         <figure className="story-still" data-shot="">
                           <img
                             src="/media/receiving.webp"
@@ -315,6 +316,7 @@ export function Page({ path, open, bench, Inquiry, Signin, paused }) {
               </div>
             </section>
           )}
+          {path === '/about' && <Team />}
           {path === '/pilot' && (
             <div className="pilot-form" id="request" data-shot="">
               <div className="sheet">
