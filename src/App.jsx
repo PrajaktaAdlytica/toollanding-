@@ -6,7 +6,6 @@ import { ProductFilm } from './Blueprint'
 import {
   Archive,
   Bench,
-  ChapterBar,
   MapScene,
   Flow,
   PilotSteps,
@@ -592,7 +591,6 @@ export function App() {
             <Desk open={open} />
             <div className="reel">
               <div className="screen-size" aria-hidden="true" />
-              <ChapterBar paused={paused} pause={setPaused} />
               <Shot id="route">
                 <MapScene n={n} pick={pick} />
               </Shot>
@@ -626,6 +624,7 @@ export function App() {
             Inquiry={Inquiry}
             Signin={Signin}
             paused={paused}
+            setPaused={setPaused}
           />
         )}
       </main>

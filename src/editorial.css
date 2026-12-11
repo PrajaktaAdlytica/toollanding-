@@ -120,7 +120,7 @@
     padding-block: clamp(58px, 6.2vw, 135px);
   }
   .side-label {
-    top: clamp(32px, 6svh, 100px);
+    top: calc(var(--nav) + clamp(20px, 3svh, 60px));
     gap: 1.6em;
   }
   .side-label > .micro {

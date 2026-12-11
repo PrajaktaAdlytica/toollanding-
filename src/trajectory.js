@@ -1,6 +1,6 @@
 import { ease } from './camera.js'
 const unit = (n) => Math.min(1, Math.max(0, n))
-export const navHeight = () => document.querySelector('.chapters')?.offsetHeight || 0
+export const navHeight = () => document.querySelector('.navbar')?.offsetHeight || 0
 export const productProgress = (rect, h, nav, lag = 0) =>
   unit((nav - rect.top - lag) / Math.max(1, rect.height - h + nav))
 

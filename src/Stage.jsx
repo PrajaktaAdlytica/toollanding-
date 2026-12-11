@@ -179,7 +179,7 @@ export function Trace({ small = false }) {
     </div>
   )
 }
-export function Header({ open }) {
+export function Header({ open, paused, toggleMotion }) {
   const [group, expand] = useState(-1)
   const nav = useRef(null)
   useEffect(() => {
@@ -279,6 +279,11 @@ export function Header({ open }) {
           Pricing
         </a>
       </nav>
+      <button className="icon nav-motion" onClick={toggleMotion}
+        aria-label={paused ? 'Resume motion' : 'Pause motion'}
+        title={paused ? 'Resume motion' : 'Pause motion'}>
+        {paused ? <Play /> : <Pause />}
+      </button>
       <button
         className="sign"
         onClick={() => {
@@ -444,6 +449,8 @@ export function Stage({ open, paused, setPaused }) {
     setReplay((v) => v + 1)
   }
   return (
+    <>
+    <Header open={open} paused={paused} toggleMotion={toggleMotion} />
     <section
       className={paused ? 'journey still' : 'journey'}
       id="home"
@@ -483,7 +490,6 @@ export function Stage({ open, paused, setPaused }) {
           </div>
           {!ready && <img className="die-still" alt="" src="/media/die-fallback.webp" />}
           <div className="shade" aria-hidden="true" />
-          <Header open={open} />
           <div className="focus-caption micro" aria-hidden="true">
             <span>D-417</span>
             <i />
@@ -542,14 +548,6 @@ export function Stage({ open, paused, setPaused }) {
           <div className="playback">
             <button
               className="icon"
-              onClick={toggleMotion}
-              aria-label={paused ? 'Resume motion' : 'Pause motion'}
-              title={paused ? 'Resume motion' : 'Pause motion'}
-            >
-              {paused ? <Play weight="fill" /> : <Pause weight="fill" />}
-            </button>
-            <button
-              className="icon"
               onClick={again}
               title="Replay the opening"
               aria-label="Replay the opening"
@@ -564,5 +562,6 @@ export function Stage({ open, paused, setPaused }) {
         </div>
       </div>
     </section>
+    </>
   )
 }

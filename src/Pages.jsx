@@ -108,7 +108,7 @@ function Checklist({ rows }) {
     </div>
   )
 }
-export function Page({ path, open, bench, Inquiry, Signin, paused }) {
+export function Page({ path, open, bench, Inquiry, Signin, paused, setPaused }) {
   const d = copy[path]
   const id = items.findIndex((i) => path === '/products/' + i[1])
   const form = { '/contact': 'contact', '/request-demo': 'demo', '/sign-in': 'signin' }[path]
@@ -136,9 +136,7 @@ export function Page({ path, open, bench, Inquiry, Signin, paused }) {
           : '/demo'
   return (
     <>
-      <div className="interior">
-        <Header open={open} />
-      </div>
+      <Header open={open} paused={paused} toggleMotion={() => setPaused(!paused)} />
       {path === '/demo' ? (
         <>
           <h1 className="sr-only">Press Review workspace</h1>

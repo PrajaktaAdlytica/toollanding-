@@ -1,82 +1,12 @@
 import { CaseFile } from './Chapters'
 import { Waymark } from './Wayfinding'
-import { CaretDown, UserCircle } from './icons'
+import { UserCircle } from './icons'
 import React, { useState, useEffect } from 'react'
-import { ArrowRight, ArrowUpRight, ArrowUp, Pause, Play, List, X } from './icons'
+import { ArrowRight, ArrowUpRight, ArrowUp } from './icons'
 import { Brand } from './Brand'
 import { Trace } from './Stage'
 import { href, menuGroups, cases, saveFile } from './site'
 
-export function ChapterBar({ paused, pause }) {
-  const [expanded, show] = useState(false)
-  const ref = React.useRef(null)
-  useEffect(() => {
-    if (!expanded) return
-    const close = (e) => {
-      if (!ref.current?.contains(e.target)) show(false)
-    }
-    document.addEventListener('pointerdown', close)
-    return () => document.removeEventListener('pointerdown', close)
-  }, [expanded])
-  return (
-    <div
-      ref={ref}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) show(false)
-      }}
-      className={'chapters' + (expanded ? ' expanded' : '')}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape' && expanded) {
-          show(false)
-          ref.current.querySelector('button').focus()
-        }
-      }}
-      onClick={(e) => {
-        if (e.target.closest('a')) show(false)
-      }}
-    >
-      <a href="#home" aria-label="Back to opening">
-        <Brand />
-      </a>
-      <button
-        className="jump-menu"
-        aria-controls="chapter-links"
-        aria-expanded={expanded}
-        onClick={() => show(!expanded)}
-      >
-        <List aria-hidden="true" /> Chapters <CaretDown aria-hidden="true" />
-      </button>
-      <nav aria-label="Homepage chapters" id="chapter-links">
-        {[
-          ['route', 'Transfer'],
-          ['products', 'Products'],
-          ['workbench', 'Workbench'],
-          ['solutions', 'Teams'],
-          ['pilot', 'Pilot'],
-          ['pricing', 'Pricing'],
-          ['company', 'About'],
-          ['resources', 'Resources'],
-          ['faq', 'FAQ'],
-        ].map(([id, n]) => (
-          <a key={id} href={'#' + id}>
-            <Waymark name={n} />
-            {n}
-          </a>
-        ))}
-      </nav>
-      <button
-        className="icon"
-        onClick={() => pause(!paused)}
-        aria-label={paused ? 'Resume page motion' : 'Pause page motion'}
-      >
-        {paused ? <Play /> : <Pause />}
-      </button>
-      <a className="nav-demo" href={href('/demo')}>
-        Open demo <ArrowUpRight />
-      </a>
-    </div>
-  )
-}
 const roads = [
   'M-30 110L169 120 241 192 346 192 423 125 791 125 965 30',
   'M-20 435L243 370 370 408 594 380 720 453 1030 464',

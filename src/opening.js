@@ -10,7 +10,7 @@ export function playOpening(stage, motion, paused, replay, done) {
   const sky = curtain.querySelector('.dawn')
   const factory = stage.querySelector('.factory .clean')
   const mark = curtain.querySelector('.brand')
-  const nav = stage.querySelector('.navbar')
+  const nav = stage.closest('.homepage').querySelector('.navbar')
   const logo = nav.querySelector('.signature')
   const copy = stage.querySelector('.opening')
   const controls = stage.querySelector('.playback')
@@ -81,10 +81,11 @@ export function playOpening(stage, motion, paused, replay, done) {
   stage.dataset.flight = ''
   sky.src = SKY
   const align = () => {
-    const box = logo.getBoundingClientRect(),
+    const compact = !logo.offsetWidth
+    const box = (compact ? nav.querySelector('.compact-mark') : logo).getBoundingClientRect(),
       host = stage.getBoundingClientRect()
-    const w = box.width / 678
-    mark.style.left = box.left - host.left + 4 * w + 'px'
+    const w = box.width / (compact ? 96 : 678)
+    mark.style.left = box.left - host.left + (compact ? 0 : 4 * w) + 'px'
     mark.style.top = box.top - host.top + 'px'
     mark.style.width = 96 * w + 'px'
   }

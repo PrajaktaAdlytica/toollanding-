@@ -16,12 +16,7 @@ export function useFilm(route, paused) {
     const sampleReveals = collectReveals()
     const reel = document.querySelector('.reel')
     const ruler = reel?.querySelector('.screen-size')
-    const bar = reel?.querySelector('.chapters')
-    const chapters = [...(bar?.querySelectorAll('nav a') || [])].map((link) => ({
-      link,
-      id: link.hash.slice(1),
-    }))
-    let highlighted
+    const bar = document.querySelector('.navbar')
     const desk = document.querySelector('#source')
     const journey = document.querySelector('.journey')
     const short = matchMedia('(max-height: 640px)')
@@ -48,6 +43,7 @@ export function useFilm(route, paused) {
       const live = !paused && !reduced.matches
       const extra = live ? rulerBox?.width || 0 : 0
       const target = scrollY
+      if (reel) bar.classList.toggle('scrolled', target > 12)
       const dt = lastTime ? (now - lastTime) / 1000 : 1 / 60
       camera = live ? followCamera(camera, target, dt, h) : target
       const lag = target - camera
@@ -65,19 +61,6 @@ export function useFilm(route, paused) {
         set(desk, '--depart', live ? first.enter : 0)
         const shift = live ? Math.min(Math.max(0, -paper.top - lag), Math.max(0, paper.height - h)) : 0
         set(desk, '--paper-shift', shift)
-        const reveal = live ? ease(0.08, 0.35, first.into) : 1
-        set(bar, '--show', reveal)
-        bar.style.visibility = reveal === 0 ? 'hidden' : ''
-        let current = chapters[0]
-        for (const chapter of chapters) {
-          const i = shots.findIndex((s) => s.rail?.id === chapter.id)
-          if (i >= 0 && rects[i].top + lag <= (h + nav + extra) / 2) current = chapter
-        }
-        if (current !== highlighted) {
-          highlighted?.link.removeAttribute('aria-current')
-          current?.link.setAttribute('aria-current', 'location')
-          highlighted = current
-        }
         // Save a stable reading position, independent of the animated children.
         const index = rects.findIndex((r) => r.bottom >= nav - extra * 0.5)
         if (map.top < h && index >= 0) {

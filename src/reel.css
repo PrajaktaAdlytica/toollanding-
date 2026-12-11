@@ -59,8 +59,7 @@
   --expose: 1;
   --iris: 1;
 }
-.take .frame,
-.reel .chapters {
+.take .frame {
   pointer-events: auto;
 }
 .take.distant .frame {
@@ -164,15 +163,8 @@
   .site:not(.no-motion) .reel .take .enter {
     animation-fill-mode: backwards;
   }
-  .site.no-motion .reel .chapters {
-    margin-bottom: calc(-1 * var(--nav));
-  }
-  .site:not(.no-motion) .reel .chapters {
-    opacity: var(--show, 0);
-  }
-  /* Keep spacing off the sticky header so it stays over the final scene. */
   .site:not(.no-motion) .reel #route {
-    margin-top: calc(var(--run) - var(--nav));
+    margin-top: var(--run);
   }
   .site:not(.no-motion) .take:not(:last-child) {
     margin-bottom: var(--extra);

@@ -419,3 +419,51 @@
     display: block;
   }
 }
+
+/* One persistent navigation layer, independent of the moving camera. */
+.site { --nav: clamp(68px, 5.6vw, 86px); }
+.inside { padding-top: var(--nav); }
+.site .navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: var(--nav);
+  color: var(--nav-ink);
+  background: var(--nav-ground);
+  border-bottom: 1px solid var(--nav-line);
+  transition: background-color .38s ease, border-color .38s ease;
+}
+.homepage .navbar:not(.scrolled):not(.menu-open):not(:has([aria-expanded="true"])) {
+  background-color: transparent;
+  border-color: transparent;
+}
+.site .navbar::before { display: none; }
+.homepage:has(.stage[data-flight]) .navbar { pointer-events: none; }
+.navbar .nav-motion { width: 32px; flex-shrink: 0; font-size: 19px; }
+.nav-motion:hover { color: var(--peach); }
+@media (max-width: 760px) {
+  .site { --nav: 62px; }
+}
+@media (max-width: 630px) {
+  .navbar .nav-motion { margin-left: auto; }
+  .navbar .sign { margin-left: 0; }
+}
+@media (max-width: 500px) {
+  .navbar .signature { display: none; }
+  .navbar .compact-mark { display: block; }
+  .site .navbar { gap: 9px; }
+  .navbar .sign svg { display: none; }
+  .navbar > a.nav-demo { display: flex; }
+}
+@media (max-width: 365px) {
+  .site .navbar { padding-inline: 10px; gap: 5px; }
+  .navbar .nav-demo svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site .navbar { transition: none; }
+}
+.site.no-motion .navbar { transition: none; }
+@media print {
+  .site .navbar { display: none; }
+  .inside { padding-top: 0; }
+}
