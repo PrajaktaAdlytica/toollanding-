@@ -19,13 +19,13 @@
   font-size: .83rem;
   letter-spacing: .045em;
 }
-.portfolio-team h2,
+.portfolio-team .portfolio-team-heading,
 .portfolio-team h3,
 .portfolio-team p {
   margin: 0;
   max-width: none;
 }
-.portfolio-team h2 {
+.portfolio-team .portfolio-team-heading {
   margin: .25em 0 .2em;
   font-family: var(--team-serif, inherit);
   font-weight: 500;
@@ -77,7 +77,7 @@
 .portfolio-team .portfolio-team-note { margin-top: 1.35rem; color: var(--team-muted); font-size: .82rem; }
 @media(max-width: 640px) {
   .portfolio-team-profiles { grid-template-columns: minmax(0, 1fr); }
-  .portfolio-team h2 { font-size: clamp(2.1rem, 10vw, 3.5rem); }
+  .portfolio-team .portfolio-team-heading { font-size: clamp(2.1rem, 10vw, 3.5rem); }
 }
 @media(prefers-reduced-motion: reduce) {
   .portfolio-team-profile, .portfolio-team-photo img, .portfolio-team-copy { transition: none !important; transform: none !important; }
@@ -125,3 +125,6 @@
   .team-toollanding .portfolio-team-profiles { grid-template-columns: minmax(0, 1fr); }
   .team-toollanding .portfolio-team-profiles > li:first-child { grid-row: auto; }
 }
+
+.portfolio-team .portfolio-team-page-link { margin-top: 1.25rem; }
+.portfolio-team-page-link a { color: var(--team-accent); text-decoration: underline; text-underline-offset: .2em; }

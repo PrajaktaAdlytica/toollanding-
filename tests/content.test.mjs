@@ -7,8 +7,8 @@ globalThis.location = new URL('https://preview.invalid/')
 const { menuGroups, items, cases } = await import('../src/site.js')
 
 test('All menu items, editorial links and product routes have destinations', () => {
-  const routes = new Set(['/', '/demo', '/request-demo', '/sign-in', '/contact', ...Object.keys(pages)])
-  assert.equal(routes.size, 26)
+  const routes = new Set(['/', '/demo', '/request-demo', '/sign-in', '/contact', '/team', ...Object.keys(pages)])
+  assert.equal(routes.size, 27)
   for (const [, url] of [
     ...menuGroups.flatMap(([, links]) => links),
     ...Object.values(pages).flatMap((p) => p.links),

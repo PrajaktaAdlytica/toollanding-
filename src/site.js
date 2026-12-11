@@ -89,7 +89,7 @@ export const menuGroups = [
     'Company',
     [
       ['About ToolLanding', '/about'],
-      ['Team', '/about#team'],
+      ['Team', '/team'],
       ['Contact', '/contact'],
       ['Pricing', '/pricing'],
       ['Paid pilot', '/pilot'],

@@ -1,3 +1,4 @@
+import { Team } from "./Team";
 import { Brand } from './Brand'
 import { Desk, Transfer, Pricing, Plant } from './Chapters'
 import { Shot } from './Shot'
@@ -613,7 +614,10 @@ export function App() {
                 <Horizon />
               </Shot>
             </div>
+            <Team showPageLink />
           </>
+        ) : url.path === "/team" ? (
+          <Team standalone />
         ) : (
           <Page
             path={url.path}
