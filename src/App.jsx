@@ -121,6 +121,7 @@ function Teams() {
             </div>
           </div>
         </div>
+        <Team showPageLink />
       </Shot>
       <Shot id="reviews">
         <div className="reviews" data-shot="">
@@ -614,7 +615,6 @@ export function App() {
                 <Horizon />
               </Shot>
             </div>
-            <Team showPageLink />
           </>
         ) : url.path === "/team" ? (
           <Team standalone />

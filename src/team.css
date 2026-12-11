@@ -128,3 +128,14 @@
 
 .portfolio-team .portfolio-team-page-link { margin-top: 1.25rem; }
 .portfolio-team-page-link a { color: var(--team-accent); text-decoration: underline; text-underline-offset: .2em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .site:not(.no-motion) #solutions > .track { margin-block: 0; }
+  .site:not(.no-motion) #solutions > .track::after { display: none; }
+  .site:not(.no-motion) #solutions > .track > .frame {
+    position: relative;
+    top: auto;
+    opacity: 1;
+  }
+}
+#solutions .portfolio-team { pointer-events: auto; }
