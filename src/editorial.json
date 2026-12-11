@@ -1,0 +1,794 @@
+{
+  "/why-change": {
+    "label": "Why transfers stall",
+    "title": "The last good run happened on a different press.",
+    "lead": "A die book can tell you where a tool ran for years. When that press is retired, the receiving team needs to know which setup ran last, what changed and which evidence still applies.",
+    "rows": [
+      [
+        "Start with the inventory",
+        "Two rows name possible receiving presses. Neither row explains which die revision the previous plant used."
+      ],
+      [
+        "Open the die book",
+        "The setup sheet says Rev B. A later note refers to Rev C. The person who recorded the adjustment has moved to another shift."
+      ],
+      [
+        "Ask for the trace",
+        "The old cycle still matters, but its date comes before the change. The reviewer needs a record tied to the current revision or an explanation of why the earlier one applies."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "See the review process",
+        "/solutions"
+      ],
+      [
+        "Read the annotated example",
+        "/resources/two-presses"
+      ]
+    ]
+  },
+  "/products": {
+    "label": "Product portfolio",
+    "title": "Four products for one die transfer.",
+    "lead": "Start where the evidence breaks down. If the die history is uncertain, reconstruct it. If you already know the requirements, open Press Review and compare the candidates.",
+    "rows": [
+      [
+        "Before the comparison · Die Dossier",
+        "Recover die revisions, setup history and unverified assumptions. Give the next reviewer the source behind every confirmed requirement."
+      ],
+      [
+        "Before a trial · Press Review · Paid pilot",
+        "Compare candidate press records with confirmed die requirements. Ask the sending plant for evidence where the records disagree."
+      ],
+      [
+        "During an authorized trial · Trial Log",
+        "Capture authorized trial evidence and exceptions. Keep observations tied to their run and responsible reviewer."
+      ],
+      [
+        "After acceptance · Transfer File",
+        "Hand off the accepted setup and supporting records to the receiving plant. Give the next shift an index of exactly what was released."
+      ],
+      [
+        "Where do the records meet?",
+        "Each product uses the same die identifier, revision and decision history."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Explore Die Dossier",
+        "/products/die-dossier"
+      ],
+      [
+        "Explore Press Review",
+        "/products/press-review"
+      ],
+      [
+        "Explore Trial Log",
+        "/products/trial-log"
+      ],
+      [
+        "Explore Transfer File",
+        "/products/transfer-file"
+      ],
+      [
+        "Explore the platform",
+        "/platform"
+      ],
+      [
+        "Request a walkthrough of all four products",
+        "/request-demo?product=suite"
+      ]
+    ]
+  },
+  "/products/die-dossier": {
+    "label": "Die Dossier",
+    "title": "Which revision left the toolroom?",
+    "lead": "Give tooling engineers and transfer coordinators a record of what changed, who checked it and what still needs confirmation.",
+    "rows": [
+      [
+        "Bring the history together",
+        "Start with die cards, revision notes, setup sheets and any available adjustment records. Document AI extracts candidate fields and keeps the original passage beside each one."
+      ],
+      [
+        "Read what changed",
+        "Compare the previous and current pages. A reviewer confirms a requirement, disputes it or leaves it unverified. Preserve older entries so the receiving team can reconstruct the sequence."
+      ],
+      [
+        "Example · A note in the margin",
+        "The cover sheet names Rev B. A signed Rev C card records a change on 12 June. An undated pencil note mentions another adjustment. Link the signed card and send the undated note back for confirmation."
+      ],
+      [
+        "What Press Review receives",
+        "The die identifier, confirmed revision, cited requirements and a visible list of open assumptions. The program owner agrees which records the coordinator can supply."
+      ],
+      [
+        "Can I keep two conflicting versions?",
+        "Yes. Keep both sources visible and assign the conflict to a reviewer. Only confirmed requirements enter the comparison."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Continue to Press Review",
+        "/products/press-review"
+      ],
+      [
+        "Request a Die Dossier demo",
+        "/request-demo?product=die-dossier"
+      ]
+    ]
+  },
+  "/products/press-review": {
+    "label": "Press Review",
+    "title": "Two candidate presses. Which records hold up?",
+    "lead": "Compare confirmed die requirements with the receiving plant’s candidate records. Open each source, challenge the suggestion and decide what evidence is still needed.",
+    "rows": [
+      [
+        "Start with the pairing",
+        "Select a die revision and candidate presses. Check the press record versions, dated trial documents and available historical load traces."
+      ],
+      [
+        "Inspect the comparison",
+        "View the historical cycle beside available candidate data. Check the dates, units and revision link before interpreting the curves. Review engineering limits in their own panel."
+      ],
+      [
+        "Example · The April trace",
+        "P-14 has a record tied to Rev C. P-22 has a trace dated 18 April, before the June revision. Mark the date discrepancy reviewed and ask for evidence that applies to P-22."
+      ],
+      [
+        "What stays with the record",
+        "The evidence cited, the reviewer’s action, outstanding requests and export history. An authorized engineer decides whether any trial proceeds."
+      ],
+      [
+        "What if a candidate has no comparable trace?",
+        "Leave the comparison open. The workbench identifies which evidence is missing and who should follow up."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "See how the pilot is scored",
+        "/results#scorecard"
+      ],
+      [
+        "Explore Trial Log",
+        "/products/trial-log"
+      ]
+    ]
+  },
+  "/products/trial-log": {
+    "label": "Trial Log",
+    "title": "What happened during the authorized trial?",
+    "lead": "Give press engineers and toolroom coordinators a common place to record the run, the observations and the exceptions that need a second look.",
+    "rows": [
+      [
+        "Identify the run",
+        "Begin with the engineering authorization reference, die revision, press ID and trial date. Attach the authorized evidence to that run."
+      ],
+      [
+        "Record the exception",
+        "Distinguish what the engineer observed from what the team still needs to investigate. Name an owner and a follow-up date. Preserve the original observation when someone adds a resolution."
+      ],
+      [
+        "Example · A shift change during review",
+        "The run sheet for D-310 references an inspection attachment. The next coordinator can see that the attachment is missing, who has requested it and when the reviewer will check again."
+      ],
+      [
+        "What travels forward",
+        "A dated log with referenced evidence, exception status and reviewer history. The release decision stays with the authorized engineering team."
+      ],
+      [
+        "Can an open exception disappear at handoff?",
+        "Keep it in the history. If it blocks release, the file stays in preparation until engineering records a disposition."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Explore Transfer File",
+        "/products/transfer-file"
+      ],
+      [
+        "See the coordinator workflow",
+        "/solutions/toolroom-handoff"
+      ]
+    ]
+  },
+  "/products/transfer-file": {
+    "label": "Transfer File",
+    "title": "Send the setup the receiving plant can trace.",
+    "lead": "Give the receiving team the accepted setup, the decision behind it and a direct index of the supporting records.",
+    "rows": [
+      [
+        "Assemble the file",
+        "Bring together the accepted revision, engineering decision, referenced trial log, supporting records and recorded exception dispositions."
+      ],
+      [
+        "Check the release",
+        "Verify the recipient, approved scope and export permission. Keep superseded material in the history and identify the version that engineering accepted."
+      ],
+      [
+        "Example · A receiving plant asks for the source",
+        "On a separate completed sample, D-206, the coordinator opens the issued index and locates the signed setup sheet and its trial reference. The receiving engineer can see which version was sent."
+      ],
+      [
+        "What the receiving plant gets",
+        "A versioned handoff with a source index, decision reference and release history. A revised package retains the earlier issue in the record."
+      ],
+      [
+        "Can a reviewed demo finding become a released setup?",
+        "Release requires an authorized acceptance record. The public demo exports a simulated review summary only."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Review access responsibilities",
+        "/trust"
+      ],
+      [
+        "Explore all four products",
+        "/products"
+      ]
+    ]
+  },
+  "/platform": {
+    "label": "Platform",
+    "title": "How did this decision get made?",
+    "lead": "Follow one die identifier from the earliest source to the receiving plant’s file. Each step keeps its revision, reviewer and open questions in view.",
+    "rows": [
+      [
+        "The shared record",
+        "Select D-417. Open the Rev C card, the candidate comparison and the latest reviewer action. Later trial and handoff sections show “Awaiting authorization” and “Awaiting acceptance” until the required decisions exist."
+      ],
+      [
+        "Read the source",
+        "Document AI proposes fields from die cards and revision notes. Open the passage and confirm or dispute each value."
+      ],
+      [
+        "Compare the cycles",
+        "Curve matching compares historical cycles with available candidate press data. A missing revision link or incompatible units leave the comparison incomplete."
+      ],
+      [
+        "Check the limits",
+        "Apply the agreed engineering limits separately. Keep their version, owner and status visible beside each comparison."
+      ],
+      [
+        "Record the decision",
+        "A named reviewer can acknowledge a finding or request evidence. Engineers retain compatibility and trial authority."
+      ],
+      [
+        "Preserve the handoff",
+        "Associate the authorized trial evidence and accepted issue with its sources and export permissions."
+      ],
+      [
+        "Records and system fit",
+        "Start with authorized copies of the records your teams already use. Bring a list of die cards, revision notes, setup history, inventory exports, load traces and trial logs. We’ll agree formats and access with the data owner before a pilot. Discuss any required system connection during scoping."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Records and permissions",
+        "/trust"
+      ],
+      [
+        "Inspect the evidence",
+        "/demo?case=TL-041&view=sources"
+      ]
+    ]
+  },
+  "/solutions": {
+    "label": "Overview",
+    "title": "Where is your transfer waiting?",
+    "lead": "Choose the part of a transfer you’re responsible for, from reviewing a whole program to tracing a single discrepancy.",
+    "rows": [
+      [
+        "The program needs a baseline",
+        "Compare a completed relocation with the way your team handles it today."
+      ],
+      [
+        "The records disagree",
+        "Recover the applicable revision and inspect the candidate evidence."
+      ],
+      [
+        "The next shift needs an answer",
+        "Trace the exception and prepare the accepted handoff."
+      ],
+      [
+        "Working with a press service partner?",
+        "Agree which records the partner may review with the plant’s data owner."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Operations engineering",
+        "/solutions/plant-relocation"
+      ],
+      [
+        "Press and tooling engineering",
+        "/solutions/engineering-review"
+      ],
+      [
+        "Toolroom coordination",
+        "/solutions/toolroom-handoff"
+      ],
+      [
+        "Discuss a partnership",
+        "/contact?topic=partner"
+      ]
+    ]
+  },
+  "/solutions/plant-relocation": {
+    "label": "Plant relocation",
+    "title": "Which part of the review delayed the move?",
+    "lead": "For operations engineering directors moving tooling between plants, a completed program gives both teams a common starting point.",
+    "rows": [
+      [
+        "Reconstruct the baseline",
+        "Pick 20 die and press pairings. Name the strongest current process, including specialist checks, and agree what counted as a complete decision at the time."
+      ],
+      [
+        "Compare the work",
+        "Use Die Dossier to reconstruct the revision history and Press Review to inspect the same candidate records. Compare active review time, missed constraints and unsupported fit suggestions."
+      ],
+      [
+        "Bring the right people",
+        "The budget owner funds the evaluation, the data owner authorizes the sample and the reviewer accepts the scoring plan."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Review pilot scope",
+        "/pilot"
+      ],
+      [
+        "See pricing",
+        "/pricing"
+      ]
+    ]
+  },
+  "/solutions/engineering-review": {
+    "label": "Engineering review",
+    "title": "Does this trace belong to the die in front of you?",
+    "lead": "A familiar press number can hide an older revision. Open the source card before comparing the curves.",
+    "rows": [
+      [
+        "Check the dates",
+        "Die Dossier shows the signed revision beside the previous setup. Press Review places the candidate trace against that history."
+      ],
+      [
+        "Record the gap",
+        "Acknowledge the discrepancy if the dates support it. Keep the pairing open until the responsible engineer has the evidence needed for a decision."
+      ],
+      [
+        "Try the incomplete case",
+        "What can you conclude when the latest signed card is missing?"
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Open the case",
+        "/demo?case=TL-042"
+      ],
+      [
+        "Explore Press Review",
+        "/products/press-review"
+      ]
+    ]
+  },
+  "/solutions/toolroom-handoff": {
+    "label": "Toolroom handoff",
+    "title": "Leave the next shift a clear record.",
+    "lead": "For a toolroom transfer coordinator, a missing attachment needs an owner and a handoff needs an accepted version.",
+    "rows": [
+      [
+        "During the trial",
+        "Use Trial Log to tie each observation to the authorized run. List any outstanding evidence with the person responsible for it."
+      ],
+      [
+        "At release",
+        "Use Transfer File to collect the approved issue and the records supporting it. Confirm the intended receiving team and export permission."
+      ],
+      [
+        "After a change",
+        "Keep the earlier issue and record which decision led to the replacement."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Explore Transfer File",
+        "/products/transfer-file"
+      ],
+      [
+        "Request a guided demo",
+        "/request-demo?product=transfer-file"
+      ]
+    ]
+  },
+  "/pilot": {
+    "label": "Paid pilot",
+    "title": "Put Press Review through a completed transfer.",
+    "lead": "One program. Twenty die and press pairings. A comparison against the process your engineers rely on today.",
+    "rows": [
+      [
+        "Choose the sample together",
+        "Select closed cases with the data owner. Include straightforward, disputed and incomplete records. Preserve the evidence available at the original decision date."
+      ],
+      [
+        "Agree on the comparison",
+        "Name the current workflow and closest available alternative. Agree how reviewers will count missed constraints and unsupported suggestions, what trade-offs are acceptable and how much review time to measure."
+      ],
+      [
+        "Run both reviews",
+        "Give both methods the same authorized records. Record hands-on engineering time and capture the reason for each open question. Have a named reviewer resolve disagreements against the agreed reference."
+      ],
+      [
+        "Review the findings",
+        "Compare the scorecard, examine exceptions and decide whether a larger evaluation is justified. Agree the fee and implementation effort before the pilot starts."
+      ],
+      [
+        "Who needs to be involved?",
+        "A budget owner, a data owner and a named reviewer. Record who can supply, inspect and export each item."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "View the evaluation scorecard",
+        "/results#scorecard"
+      ]
+    ]
+  },
+  "/results": {
+    "label": "Evaluation and feedback",
+    "title": "What would make a review better?",
+    "lead": "A faster answer is useful only if the evidence holds up. Compare the same closed pairings and show where each method missed a constraint or suggested a fit it couldn’t support.",
+    "rows": [
+      [
+        "How we’ll compare",
+        "Freeze the evidence set, choose a baseline and agree on acceptable errors before the review. Publish the sample size, dates, exclusions, reviewer method and limitations with any authorized result."
+      ],
+      [
+        "Feedback from a walkthrough",
+        "Tell us which source you looked for, what you expected to find and whether you could tell who owned the next action."
+      ],
+      [
+        "Which piece of evidence would change your decision?",
+        "Try the April trace example. Tell us if a source is hard to find, an explanation is unclear or an exception needs a different owner."
+      ]
+    ],
+    "table": [
+      [
+        "Measure",
+        "Evaluation method"
+      ],
+      [
+        "Engineering review time",
+        "Median active minutes per comparable pairing"
+      ],
+      [
+        "Missed constraints",
+        "Confirmed requirements absent from the review, out of all applicable requirements"
+      ],
+      [
+        "Unsupported fit suggestions",
+        "Positive fit suggestions lacking evidence, out of all positive fit suggestions"
+      ],
+      [
+        "Unresolved pairings",
+        "Count and reason out of the 20 selected pairings"
+      ]
+    ],
+    "links": [
+      [
+        "Share feedback",
+        "/contact?topic=feedback"
+      ],
+      [
+        "Try the example",
+        "/demo?case=TL-041"
+      ],
+      [
+        "Scope a pilot",
+        "/pilot"
+      ]
+    ]
+  },
+  "/pricing": {
+    "label": "Pricing",
+    "title": "Price the review around your transfer program.",
+    "lead": "Start with a scoped pilot. Discuss ongoing use once you know what the comparison showed.",
+    "rows": [
+      [
+        "Paid evaluation · Fee agreed after scoping",
+        "Start with Press Review. The proposed evaluation covers one completed transfer program and 20 die and press pairings, an agreed baseline and a scorecard review. The scope and fee depend on how the records are prepared and who will review them."
+      ],
+      [
+        "Annual use · Proposed US$66,000 per year",
+        "We’re testing this annual price with stamping suppliers. Confirm which products, plants, users or programs it would cover, the implementation effort and the criteria for renewal before committing."
+      ],
+      [
+        "Is the pilot included in the annual price?",
+        "The pilot fee and any credit toward annual use are terms to agree during scoping."
+      ],
+      [
+        "Can we evaluate Press Review alone?",
+        "Yes. It is the first module proposed for paid evaluation."
+      ],
+      [
+        "How do we estimate implementation effort?",
+        "List the source formats, revision history, review roles and any required system connections. Use the scoping discussion to agree the work."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Discuss pilot pricing",
+        "/pilot#request"
+      ],
+      [
+        "Discuss annual scope",
+        "/contact?topic=pricing"
+      ]
+    ]
+  },
+  "/trust": {
+    "label": "Records and permissions",
+    "title": "Agree who can use each record.",
+    "lead": "Start with one authorized sample. Define the purpose, access and release rules with the people responsible for the records.",
+    "rows": [
+      [
+        "Public preview",
+        "Explore invented records. Your simulated actions stay in the browser session. Case notes and source documents stay out of analytics."
+      ],
+      [
+        "Before any pilot records move",
+        "Agree on the transfer channel, hosting, access, retention, deletion, model processing, export and incident contacts. Use the initial form to describe the records available."
+      ]
+    ],
+    "table": [
+      [
+        "Role",
+        "Responsibility to agree"
+      ],
+      [
+        "Data owner",
+        "Select the sample, authorize its purpose, identify permitted recipients and agree retention."
+      ],
+      [
+        "Transfer coordinator",
+        "Supply approved copies and identify missing or conflicting records."
+      ],
+      [
+        "Press and tooling engineers",
+        "Confirm requirements, review comparisons and retain trial and compatibility authority."
+      ],
+      [
+        "Named evaluation reviewer",
+        "Accept scoring rules and resolve evidence disputes."
+      ],
+      [
+        "Authorized exporter",
+        "Verify the approved issue, recipient and scope before releasing a file."
+      ]
+    ],
+    "links": [
+      [
+        "Discuss record access",
+        "/contact?topic=records"
+      ],
+      [
+        "Read the privacy draft",
+        "/privacy"
+      ]
+    ]
+  },
+  "/resources": {
+    "label": "Resources",
+    "title": "Bring a case to the next transfer meeting.",
+    "lead": "Start with the original evidence, prepare a sample for a pilot or agree how to judge the results.",
+    "rows": [
+      [
+        "Two presses and an older trace",
+        "Read the dated exhibits, ask what changed and see why one request stays open."
+      ],
+      [
+        "Preparing a 20-pairing comparison",
+        "Choose the records, owners and baseline for a paid evaluation."
+      ],
+      [
+        "Evaluation scorecard",
+        "See how the reviewer will count time, missed constraints and unsupported suggestions."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Read the case",
+        "/resources/two-presses"
+      ],
+      [
+        "Get the checklist",
+        "/resources/pilot-checklist"
+      ],
+      [
+        "See the method",
+        "/results#scorecard"
+      ]
+    ]
+  },
+  "/resources/two-presses": {
+    "label": "Annotated case",
+    "title": "Two presses and an older trace",
+    "lead": "The East Plant inventory lists P-14 and P-22 for die D-417. You have a signed card and two references to previous runs. Where would you start?",
+    "rows": [
+      [
+        "Exhibit 1 · 18 April 2025",
+        "The P-22 archive contains a load trace labeled Rev B. It tells us something about an earlier run. Keep its revision and date visible."
+      ],
+      [
+        "Exhibit 2 · 12 June 2025",
+        "The signed die card records Rev C and refers to a changed setup. That date matters because the P-22 trace precedes it."
+      ],
+      [
+        "Exhibit 3 · 19 June 2025",
+        "The P-14 record explicitly names D-417 Rev C. The reference establishes which revision the record covers. Equipment suitability still requires engineering review."
+      ],
+      [
+        "The reviewer’s next action",
+        "Record the P-22 date discrepancy as reviewed. Ask the source plant for a Rev C trace or documented engineering evidence that addresses the change. Keep the P-22 question open."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Inspect both candidates",
+        "/demo?case=TL-041"
+      ],
+      [
+        "Review the pilot checklist",
+        "/resources/pilot-checklist"
+      ]
+    ]
+  },
+  "/resources/pilot-checklist": {
+    "label": "Pilot checklist",
+    "title": "Prepare a retrospective comparison.",
+    "lead": "Keep source files with the data owner until access is agreed. Mark what you have ready for scoping.",
+    "rows": [
+      [
+        "",
+        "Choose one completed transfer program. List 20 pairings and describe how you selected them."
+      ],
+      [
+        "",
+        "Identify the person authorized to release each source. Record gaps before either review begins."
+      ],
+      [
+        "",
+        "Name the current process, including the closest incumbent, source exports and specialist review."
+      ],
+      [
+        "",
+        "Preserve the records available on the decision date. Hold the final outcome separately for adjudication."
+      ],
+      [
+        "",
+        "Agree on time measurement, missing constraints, unsupported fit suggestions and acceptable trade-offs."
+      ],
+      [
+        "",
+        "Name a reviewer, confirm funding and agree who can view and export the findings."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Request a paid pilot",
+        "/pilot#request"
+      ],
+      [
+        "View scorecard",
+        "/results#scorecard"
+      ]
+    ]
+  },
+  "/about": {
+    "label": "About",
+    "title": "The receiving plant deserves the history behind the die.",
+    "lead": "ToolLanding is a research-stage project in factory quality and changeovers. We’re focused on the point when a stamping supplier moves an existing die and a new team has to decide which records it can rely on.",
+    "rows": [
+      [
+        "Our mission",
+        "Give press engineers, tooling engineers and transfer coordinators a shared record for legacy die transfer acceptance."
+      ],
+      [
+        "What we’re testing first",
+        "Can a reviewer find missing evidence sooner by reading the die revision, candidate press record and historical cycle together? The first paid evaluation starts with Press Review."
+      ],
+      [
+        "",
+        "We’re designing the review around the people on both sides of a die transfer. A tooling engineer needs the original note. A press engineer needs the revision behind a cycle. The coordinator needs to know who’s following up. Those are the questions we bring to every walkthrough."
+      ],
+      [
+        "Where that could lead",
+        "With permission, validated press families and transfer histories could help engineers find relevant precedents on later moves. Each new pairing still needs its own review."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Arrange a walkthrough",
+        "/request-demo"
+      ],
+      [
+        "Discuss a pilot",
+        "/pilot#request"
+      ],
+      [
+        "Talk to the team",
+        "/contact"
+      ],
+      [
+        "Explore the research preview",
+        "/demo"
+      ]
+    ]
+  },
+  "/privacy": {
+    "label": "Privacy",
+    "title": "Your information and the research preview",
+    "lead": "",
+    "rows": [
+      [
+        "Demo activity",
+        "Demo actions stay in this browser tab until you reset the sample or end the session. Downloads remain on your device."
+      ],
+      [
+        "Inquiries",
+        "The preview prepares a local draft. Nothing is transmitted to ToolLanding. Leave confidential information out of the draft."
+      ],
+      [
+        "Measurement",
+        "This preview includes no analytics service or advertising trackers."
+      ],
+      [
+        "Pilot records",
+        "The data owner and evaluation team agree the permitted use, recipients and retention before records change hands."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Ask about your information",
+        "/contact?topic=privacy"
+      ]
+    ]
+  },
+  "/terms": {
+    "label": "Terms",
+    "title": "Using the ToolLanding preview",
+    "lead": "The public workbench illustrates a proposed review workflow. Its records and exports are simulated. Use the examples for evaluation and discussion. Equipment compatibility, setup acceptance and trial authorization belong to qualified engineers following the plant’s procedures.",
+    "rows": [
+      [
+        "",
+        "Keep confidential and production records out of the preview. Paid evaluations require a separate agreement covering scope, data permissions, fees and responsibilities. The annual amount shown on the pricing page is a proposal."
+      ]
+    ],
+    "table": [],
+    "links": [
+      [
+        "Contact ToolLanding",
+        "/contact"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,512 @@
+/* ToolLanding field guides and product plates */
+@media screen {
+  .inside,
+  .site > footer {
+    overflow-x: clip;
+  }
+  .inside .page-lead {
+    overflow: clip;
+    background: #0d1e20;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+  .inside .page-lead:not(.legal) {
+    min-height: clamp(550px, 82svh, 1050px);
+  }
+  .inside .page-lead > div {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(60px, 6.25vw, 130px);
+  }
+  .page-lead .eyebrow {
+    color: #eedac4;
+    line-height: 1.6;
+    margin-bottom: clamp(22px, 2.6vw, 52px);
+  }
+  .inside .page-lead h1 {
+    font-size: clamp(45px, 5.45vw, 124px);
+    line-height: 1.01;
+    letter-spacing: -0.057em;
+  }
+  .page-lead em {
+    color: #ffbc8d;
+  }
+  .inside .page-lead p {
+    margin-block: clamp(22px, 2.3vw, 42px);
+    max-width: 31em;
+    line-height: 1.53;
+    color: #e2e6de;
+  }
+  .page-lead.technical {
+    background: radial-gradient(ellipse 48% 90% at 76% 43%, #274343, transparent), #0e1d20;
+  }
+  .technical figure {
+    margin: 3.25vw var(--g) 3.25vw 0;
+    background-size: clamp(40px, 4vw, 76px) clamp(40px, 4vw, 76px);
+    border: 1px solid #c2dedb24;
+    background-position: center;
+    color: #edeedd;
+  }
+  .technical figure::before,
+  .technical figure::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: solid var(--peach);
+    pointer-events: none;
+  }
+  .technical figure::before {
+    top: 0;
+    left: 0;
+    border-width: 1px 0 0 1px;
+  }
+  .technical figure::after {
+    right: 0;
+    bottom: 0;
+    border-width: 0 1px 1px 0;
+  }
+  .technical .blueprint {
+    animation: none;
+    transform: none;
+    position: absolute;
+    width: 96%;
+    height: 94%;
+    top: 1%;
+    max-width: none;
+  }
+  .technical figcaption {
+    position: absolute;
+    bottom: 3.7%;
+    inset-inline: 5%;
+    display: flex;
+    justify-content: space-between;
+    color: #d8e5dd;
+    font-size: clamp(10px, 0.85vw, 17px);
+  }
+  .technical figcaption span:first-child {
+    color: var(--peach);
+  }
+  .inside .panorama figure {
+    position: absolute;
+    inset: 0 0 0 26%;
+    background: none;
+    min-height: 0;
+    mask-image: linear-gradient(to right, transparent, #0003 22%, #000 61%);
+  }
+  .panorama figure:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0d1e2073, transparent 75%);
+  }
+  .panorama img {
+    object-position: 58% 48%;
+  }
+  .inside .legal > div {
+    max-width: 1220px;
+    padding-block: clamp(44px, 5vw, 100px);
+  }
+  .inside .legal h1 {
+    font-size: clamp(42px, 4.3vw, 90px);
+  }
+  .inside .legal p {
+    max-width: 54em;
+    margin-bottom: 0;
+  }
+  .inside .reading {
+    background: linear-gradient(#edece3, transparent 10rem), #faf8f1;
+    align-items: start;
+    gap: 7vw;
+    padding-block: clamp(58px, 6.2vw, 135px);
+  }
+  .side-label {
+    top: clamp(32px, 6svh, 100px);
+    gap: 1.6em;
+  }
+  .side-label > .micro {
+    color: #8e3b24;
+  }
+  .reading-index {
+    width: 100%;
+    display: grid;
+    border-bottom: 1px solid var(--rule);
+  }
+  .reading-index a {
+    display: grid;
+    grid-template-columns: 2.5em 1fr;
+    align-items: baseline;
+    line-height: 1.28;
+    font-weight: 510;
+    font-size: clamp(14px, 1.17vw, 22px);
+    padding: 0.91em 0.25em 0.91em 0;
+    border-top: 1px solid var(--rule);
+  }
+  .reading-index .micro {
+    font-size: 0.74em;
+    color: #68736f;
+  }
+  .reading-index a:is(:hover, [aria-current]),
+  .reading-index a[aria-current] span {
+    color: var(--rust);
+  }
+  .reading-index a[aria-current] {
+    border-top-color: currentColor;
+  }
+  .reading .text-col {
+    width: 100%;
+    max-width: 1050px;
+  }
+  .reading article {
+    padding: clamp(30px, 3.3vw, 76px) 0;
+    position: relative;
+  }
+  .reading article h2 {
+    letter-spacing: -0.047em;
+    max-width: 22em;
+    text-wrap: balance;
+  }
+  .reading article p {
+    max-width: 59ch;
+    line-height: 1.58;
+  }
+  .article-tag {
+    color: var(--rust);
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin-bottom: 1.4em;
+  }
+  .article-tag .waymark {
+    width: 2em;
+    height: 2em;
+  }
+  .reading article.scope {
+    padding: clamp(24px, 3vw, 65px);
+    background: #e7e9de;
+    border: 0;
+    margin-bottom: 1.5rem;
+  }
+  .reading article.scope:nth-child(2) {
+    color: var(--cream);
+    background: linear-gradient(130deg, #122528, #233e3d);
+  }
+  .reading article.scope:nth-child(2) :is(a, .article-tag) {
+    color: var(--peach);
+  }
+  .reading article.scope:nth-child(2) p {
+    color: #e0e7dc;
+  }
+  .story-still {
+    aspect-ratio: 2.26;
+    overflow: hidden;
+    margin-bottom: 2.1em;
+  }
+  .story-still img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .text-col > .further:not(:empty) {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.8em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em 2em;
+    margin-top: 0;
+  }
+  .text-col > .further:empty {
+    display: none;
+  }
+  .inside .reading table {
+    margin-top: 0;
+  }
+  .inside .reading th {
+    color: var(--cream);
+    background: var(--night);
+    font: 500 clamp(12px, 1vw, 20px) / 1.4 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+  }
+  .inside .reading :is(th, td) {
+    padding: 1.12em 0.9em;
+    vertical-align: top;
+  }
+  .reading tbody tr:nth-child(even) {
+    background: #e8ece466;
+  }
+  .reading td:first-child {
+    width: 32%;
+  }
+  .checklist {
+    gap: 0;
+    padding-bottom: 3em;
+  }
+  .checklist .micro,
+  .checklist label {
+    width: 100%;
+  }
+  .checklist progress {
+    display: block;
+    width: 100%;
+    height: 5px;
+    margin: 1.3em 0 2.1em;
+    accent-color: var(--rust);
+    border: 0;
+  }
+  .checklist progress::-webkit-progress-bar {
+    background: #d9dcd3;
+  }
+  .checklist progress::-webkit-progress-value {
+    background: var(--rust);
+  }
+  .checklist label {
+    padding-inline: 0.6em;
+  }
+  .checklist label:has(:checked) {
+    background: #e8ece1;
+    color: #284e41;
+  }
+  .checklist label:hover {
+    color: var(--rust);
+  }
+  .checklist .actions {
+    margin-top: 1.6em;
+  }
+  .pilot-form {
+    background: radial-gradient(ellipse at 60% 0, #264546, transparent 80%), #132728;
+  }
+  .pilot-form .sheet {
+    box-shadow: 0 24px 90px #020c104a;
+  }
+  .form-page .sheet,
+  .pilot-form .sheet {
+    border-top: 3px solid var(--rust);
+  }
+  .inside .form-page {
+    background: #fbf8f1;
+  }
+  .inside .form-back {
+    background: var(--night);
+  }
+  .inside .sheet :is(input, textarea, select):focus-visible {
+    outline-offset: 2px;
+    outline-width: 2px;
+  }
+  .inside .bench.full {
+    background: linear-gradient(135deg, #f5f2e8, #e3e9e3);
+  }
+  .inside .exit-demo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1em;
+    border-top: 1px solid var(--rule);
+  }
+  .exit-demo a:hover {
+    color: var(--rust);
+  }
+  @media (min-width: 761px) and (max-width: 1000px) {
+    .inside .page-lead h1 {
+      font-size: 5.55vw;
+    }
+    .inside .page-lead > div {
+      padding-right: 1.2vw;
+    }
+    .inside .reading {
+      grid-template-columns: 1fr 2.25fr;
+      gap: 5vw;
+    }
+    .technical figcaption {
+      font-size: 9px;
+    }
+  }
+  @media (max-width: 760px) {
+    .inside .page-lead:not(.legal) {
+      grid-template-columns: 100%;
+      gap: 0;
+      min-height: auto;
+    }
+    .inside .page-lead > div {
+      padding-block: 43px 35px;
+    }
+    .inside .page-lead h1 {
+      font-size: clamp(37px, 10.9vw, 66px);
+      overflow-wrap: break-word;
+    }
+    .inside .page-lead p {
+      font-size: clamp(16px, 3.8vw, 19px);
+    }
+    .inside .panorama figure {
+      position: relative;
+      inset: auto;
+      height: 72vw;
+      margin-top: -16vw;
+      mask-image: linear-gradient(transparent, #000 37%);
+    }
+    .inside .panorama figure:after {
+      display: none;
+    }
+    .inside .technical figure {
+      margin: 0 var(--g) var(--g);
+      height: min(88vw, 485px);
+    }
+    .technical figcaption {
+      font-size: clamp(9px, 2.4vw, 12px);
+    }
+    .inside .reading {
+      gap: 30px;
+      padding-block: 44px;
+    }
+    .reading-index {
+      display: none;
+    }
+    .side-label {
+      gap: 1.25em;
+      flex-wrap: wrap;
+    }
+    .side-label .link {
+      font-size: 15px;
+    }
+    .inside .reading :is(td, th) {
+      padding: 0.95em 0.6em;
+    }
+    .inside .reading td:first-child {
+      width: 37%;
+    }
+    .checklist label {
+      padding-inline: 0;
+    }
+    .inside .page-lead .cta {
+      white-space: normal;
+    }
+    .inside .form-page .sheet {
+      border: 0;
+    }
+    .story-still {
+      aspect-ratio: 1.55;
+    }
+  }
+}
+
+/* Natural scrolling supplies the vertical travel. Foreground planes separate
+   laterally at each edge. Leave the controls still under keyboard focus. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .site:not(.no-motion) {
+    --flight: clamp(42px, 7.7vw, 155px);
+    --arrival: cubic-bezier(0.18, 0.75, 0.18, 1);
+  }
+  .site:not(.no-motion) [data-reveal]:not(:focus-within, :target) {
+    translate: calc(var(--flight) * var(--wing, 0)) 0;
+    opacity: calc(1 - 0.84 * var(--veil-edge, 0));
+    transition-property: color, background-color, border-color;
+  }
+  .site:not(.no-motion) :is(tr, .checklist label, .site-end > *, .base-line, .further a) {
+    --flight: clamp(18px, 3.6vw, 72px);
+  }
+  .site:not(.no-motion) :is(.sheet, .workspace) {
+    --flight: clamp(15px, 2.2vw, 52px);
+  }
+  .site:not(.no-motion) :is(.form-back, .panorama figure) {
+    --flight: 0px;
+  }
+  .site:not(.no-motion) .page-lead > div > *,
+  .site:not(.no-motion) .inside :is(.bench-top, .form-page > .sheet) {
+    animation: arrive-left 0.92s var(--arrival) backwards;
+  }
+  .site:not(.no-motion) .page-lead h1 {
+    animation-delay: 0.07s;
+  }
+  .site:not(.no-motion) .page-lead p {
+    animation-delay: 0.14s;
+  }
+  .site:not(.no-motion) .page-lead .cta {
+    animation-delay: 0.2s;
+  }
+  .site:not(.no-motion) .inside :is(.technical figure, .form-back) {
+    animation: arrive-right 1.13s var(--arrival) backwards;
+  }
+  .site:not(.no-motion) .panorama figure {
+    animation: expose-film 1.45s var(--arrival) backwards;
+  }
+  .site:not(.no-motion) .inside :is(.panorama, .form-back, .story-still) img {
+    transform: scale(calc(1.02 + 0.17 * var(--travel))) translateX(calc(1.3% - var(--travel) * 3%));
+  }
+  .site:not(.no-motion) .inside .form-back img {
+    transform-origin: 68% 55%;
+  }
+  .site:not(.no-motion) .technical .blueprint {
+    scale: calc(0.93 + var(--travel) * 0.18);
+  }
+  .site:not(.no-motion) .article-tag .waymark {
+    transform: rotate(calc(-16deg * var(--wing, 0)));
+  }
+  .site:not(.no-motion) .checklist progress::-webkit-progress-value {
+    transition: width 0.32s ease-out;
+  }
+  .site:not(.no-motion) footer .horizon img {
+    transform: scale(calc(1.24 - 0.23 * var(--travel)));
+  }
+  .site:not(.no-motion) .inside .manuals a {
+    transition-property: color;
+  }
+  .site:not(.no-motion) .take {
+    --swing: calc((var(--approach) - var(--depart)) * min(8vw, 145px));
+  }
+  .site:not(.no-motion)
+    .take
+    :is(
+      .crane-text,
+      .file-text,
+      .plant-story,
+      .bench-top,
+      .manual-scene h2,
+      .faq > div:first-child,
+      .reviews > .micro
+    ) {
+    translate: calc(-1 * var(--swing)) var(--rise);
+  }
+  .site:not(.no-motion) .take :is(.lift-ticket, .bench-bottom, .map-meta, .reviews .quote, .horizon > div) {
+    translate: var(--swing) var(--rise);
+  }
+  .site:not(.no-motion)
+    .take
+    :is(.quote-inner h2, .quote-spread > :first-child, .faq details:nth-child(odd)) {
+    translate: calc(-1 * var(--swing)) 0;
+  }
+  .site:not(.no-motion) .take :is(.quote-spread > :last-child, .faq details:nth-child(even)) {
+    translate: var(--swing) 0;
+  }
+  .site:not(.no-motion) .take .manuals a:first-child {
+    translate: calc(-1 * var(--swing)) calc(var(--approach) * 8svh);
+  }
+  .site:not(.no-motion) .take .manuals a:last-child {
+    translate: var(--swing) calc(var(--approach) * 18svh);
+  }
+  .site:not(.no-motion) #scorecard tr[data-reveal] {
+    translate: none;
+    clip-path: inset(0 max(0%, calc(-60% * var(--wing))) 0 max(0%, calc(60% * var(--wing))));
+  }
+  .site:not(.no-motion) .take .frame :focus-within:has(:focus-visible) {
+    translate: none;
+  }
+}
+@keyframes arrive-left {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(-1 * var(--flight)), 0, 0);
+  }
+}
+@keyframes arrive-right {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--flight), 0, 0);
+  }
+}
+@keyframes expose-film {
+  from {
+    opacity: 0.38;
+    transform: scale(1.09);
+    transform-origin: 75% 45%;
+  }
+}

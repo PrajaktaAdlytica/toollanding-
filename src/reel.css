@@ -1,0 +1,595 @@
+/* The browser pins each surface. Only its artwork moves on the camera
+   clock, so a delayed paint never has to undo native scrolling. */
+.site {
+  --screen: 100svh;
+  --view: calc(var(--screen) - var(--nav));
+  --extra: 30svh;
+  --run: calc(var(--view) + var(--extra));
+}
+.journey,
+#source,
+.reel {
+  overflow-anchor: none;
+}
+.stage-track {
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site:not(.no-motion) .stage-track {
+    height: calc(100% + 100svh);
+  }
+  .site:not(.no-motion) #source {
+    display: flow-root;
+    pointer-events: none;
+  }
+  .site:not(.no-motion) .desk-track {
+    margin-block: -100svh calc(-1 * var(--run));
+  }
+  .site:not(.no-motion) .desk-track::after {
+    content: '';
+    display: block;
+    height: calc(100svh + var(--run));
+  }
+  .site:not(.no-motion) #source .desk {
+    position: sticky;
+    top: calc(-1px * var(--paper-shift, 0));
+  }
+  .site:not(.no-motion) #source:not(.passing) .desk {
+    pointer-events: auto;
+  }
+}
+.reel {
+  display: flow-root;
+  position: relative;
+  overflow: clip;
+  pointer-events: none;
+}
+.screen-size {
+  position: absolute;
+  height: var(--screen);
+  width: var(--extra);
+  visibility: hidden;
+}
+.take {
+  display: flow-root;
+  scroll-margin-top: var(--nav);
+  --approach: 0;
+  --depart: 0;
+  --legible: 1;
+  --expose: 1;
+  --iris: 1;
+}
+.take .frame,
+.reel .chapters {
+  pointer-events: auto;
+}
+.take.distant .frame {
+  pointer-events: none;
+}
+.take .frame {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.take .frame > [data-shot] {
+  min-height: var(--view);
+  position: relative;
+}
+.take
+  .frame
+  :is(
+    .library,
+    .company,
+    .faq,
+    .reviews,
+    .pricing,
+    .archive,
+    .transfer-map,
+    .pilot-steps,
+    .flow,
+    .bench
+  ) {
+  align-content: center;
+}
+.take .frame :is(.library, .company, .bench) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.take .frame .company {
+  align-items: flex-start;
+}
+.take .frame .reviews {
+  align-items: start;
+}
+.take .frame .team-top,
+.take .frame .faq {
+  background: var(--paper);
+}
+.take .frame .horizon {
+  color: var(--cream);
+}
+.take .frame .folio {
+  height: var(--view);
+  min-height: var(--view);
+}
+.take .folio-pin {
+  height: 100%;
+  position: relative;
+  top: auto;
+}
+.take .big-index h2 {
+  display: grid;
+  animation: none;
+  min-width: 0;
+}
+.big-index h2 span {
+  grid-area: 1/1;
+  white-space: nowrap;
+}
+.big-index h2 span:not(.current) {
+  visibility: hidden;
+}
+#products {
+  height: 400svh;
+}
+#products .track {
+  height: 100%;
+}
+#products .frame {
+  position: sticky;
+  top: var(--nav);
+}
+@media (max-width: 760px) {
+  #products {
+    height: 385svh;
+  }
+}
+@media (max-height: 640px), (prefers-reduced-motion: reduce) {
+  #products,
+  #products .track,
+  #products .frame .folio,
+  #products .folio-pin {
+    height: auto;
+  }
+  #products .frame {
+    position: relative;
+    top: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site:not(.no-motion) .reel {
+    margin-top: calc(-1 * var(--view));
+  }
+  .site:not(.no-motion) .reel .take .enter {
+    animation-fill-mode: backwards;
+  }
+  .site.no-motion .reel .chapters {
+    margin-bottom: calc(-1 * var(--nav));
+  }
+  .site:not(.no-motion) .reel .chapters {
+    opacity: var(--show, 0);
+  }
+  /* Keep spacing off the sticky header so it stays over the final scene. */
+  .site:not(.no-motion) .reel #route {
+    margin-top: calc(var(--run) - var(--nav));
+  }
+  .site:not(.no-motion) .take:not(:last-child) {
+    margin-bottom: var(--extra);
+  }
+  .site:not(.no-motion) .track {
+    margin-block: calc(-1 * var(--run));
+  }
+  .site:not(.no-motion) .track::after {
+    content: '';
+    display: block;
+    height: calc(2 * var(--run));
+  }
+  .site:not(.no-motion) .track .frame {
+    position: sticky;
+    top: calc(var(--nav) - var(--spill, 0px));
+    opacity: var(--expose);
+  }
+  .site:not(.no-motion) #outlook .track::after {
+    height: var(--run);
+  }
+  .site:not(.no-motion) #outlook .track {
+    margin-bottom: 0;
+  }
+  .site:not(.no-motion) .reel .take h2 {
+    transition: none;
+    translate: none;
+  }
+  .site:not(.no-motion) .reel .take .workspace,
+  .site:not(.no-motion) .reel .take .slots i {
+    animation: none;
+  }
+  .site:not(.no-motion) #products.in-transit .frame {
+    opacity: 1;
+    mask-image: radial-gradient(
+      ellipse farthest-corner at 60% 42%,
+      black calc(141% * var(--iris) - 40%),
+      transparent calc(141% * var(--iris))
+    );
+  }
+  .site:not(.no-motion) #case-study.in-transit .frame {
+    opacity: 1;
+    mask-image: linear-gradient(
+      162deg,
+      transparent calc(100% - 143% * var(--iris)),
+      black calc(142% - 143% * var(--iris))
+    );
+  }
+  .site:not(.no-motion) #capabilities.in-transit .frame {
+    opacity: 1;
+    mask-image: linear-gradient(
+      74deg,
+      black calc(149% * var(--iris) - 48%),
+      transparent calc(149% * var(--iris))
+    );
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 641px) {
+  .site:not(.no-motion) #products .track {
+    height: calc(100% + 2 * var(--run));
+  }
+  .site:not(.no-motion) #products .track::after {
+    display: none;
+  }
+  .site:not(.no-motion) #products .big-index h2 span {
+    visibility: visible;
+    --offset: calc(var(--step) - var(--title, 0));
+    transform: translateX(calc(var(--offset) * 34%));
+    opacity: clamp(0, calc(1 - max(var(--offset), -1 * var(--offset)) * 1.8), 1);
+  }
+}
+
+/* Foreground type moves on a shallower plane than the artwork. */
+.take {
+  --rise: calc(var(--approach) * 5svh - var(--depart) * 6svh);
+  --swing: calc(var(--approach) * 2.8vw - var(--depart) * 2.8vw);
+}
+.take
+  :is(
+    .map-title,
+    .manifest,
+    .map-meta,
+    .macro-shot > div,
+    .flow > div:first-child,
+    .film-top,
+    .folio-nav,
+    .folio-note,
+    .big-index,
+    .bench-top,
+    .bench-bottom,
+    .side-check,
+    .crew figcaption,
+    .team-copy,
+    .reviews > *,
+    .archive-copy,
+    .stack > p,
+    .paper-tabs,
+    .pilot-steps > div:last-child,
+    .pilot-sample > .micro,
+    .pricing > *,
+    .company > *,
+    .library > :not(.guides),
+    .faq > *,
+    .horizon > div
+  ) {
+  opacity: var(--legible);
+  translate: 0 var(--rise);
+}
+.take
+  :is(
+    .map-title,
+    .pricing > div:first-child,
+    .flow > div:first-child,
+    .archive-copy,
+    .folio-nav,
+    .company > *
+  ) {
+  translate: calc(-1 * var(--swing)) var(--rise);
+}
+.take :is(.team-copy, .price-info, .folio-note, .pilot-steps > div:last-child) {
+  translate: var(--swing) var(--rise);
+}
+.take .frame:focus-within :focus-visible {
+  outline-offset: 3px;
+}
+
+/* Keep the paper registration point on the same axis as the map. */
+#source .desk > img {
+  transform-origin: 75% 53%;
+  transform: scale(calc(1 + var(--depart, 0) * 0.85)) rotate(calc(-3deg * var(--depart, 0)));
+}
+#source .desk .desk-copy {
+  transform: translate(calc(var(--depart, 0) * -8vw), calc(var(--depart, 0) * -5vh));
+  opacity: calc(var(--records) * clamp(0, 1.2 - var(--depart, 0) * 2.7, 1));
+}
+.take .transfer-map {
+  background: radial-gradient(ellipse at 72% 48%, #244342, #102628 66%, #0b1b1d);
+}
+.take .cartography {
+  transform-origin: 83.85% 31.76%;
+  transform: translate(calc(-7vw * var(--depart)), calc(8vh * var(--depart)))
+    rotateX(calc(19deg - 32deg * var(--travel)))
+    rotateZ(calc(-3deg + 6deg * var(--travel) - 8deg * var(--depart)))
+    scale(calc(1 + 1.08 * var(--approach) + 2.45 * var(--depart) * var(--depart)));
+}
+.take .cartography :is(b, .compass) {
+  opacity: var(--legible);
+}
+.take .draw-route {
+  animation: none;
+  stroke-dashoffset: clamp(0, calc(1.55 * var(--approach)), 1);
+}
+.take .macro-shot {
+  align-items: center;
+}
+.take .macro-shot img {
+  transform-origin: 76% 44%;
+  transform: scale(calc(1 + 0.66 * var(--approach) + 0.52 * var(--depart)))
+    translate(calc(-2% * var(--approach) + 4% * var(--depart)), calc(-4% * var(--depart)));
+}
+.take .macro-shot > div {
+  margin-top: 15svh;
+}
+#steel.in-transit .frame {
+  mask-image: radial-gradient(
+    ellipse farthest-corner at 82% 39%,
+    #000 calc(151% * var(--iris) - 46%),
+    transparent calc(151% * var(--iris))
+  );
+  opacity: clamp(0, calc(var(--iris) * 3), 1);
+}
+.take .flow {
+  background:
+    linear-gradient(90deg, #f6f3eb, #f6f3ebee 60%, #f6f3ebdb),
+    url('/media/steel.webp') 76% 44% / cover;
+}
+.take .diagram {
+  transform-origin: 60% 36%;
+  transform: perspective(1200px) rotateY(calc(var(--approach) * -19deg))
+    scale(calc(1 + var(--approach) * 0.56 + var(--depart) * 0.62)) translateX(calc(-10% * var(--depart)));
+  opacity: clamp(0, calc(1.32 - var(--depart) * 2.5 - var(--approach) * 2.85), 1);
+}
+.take .diagram > :not(.paths) {
+  opacity: var(--legible);
+}
+.take .spin {
+  scale: calc(1 + 1.05 * var(--approach) + 1.38 * var(--depart));
+  translate: calc(12vw * var(--approach)) calc(5svh * var(--depart));
+  transform-origin: 0 0;
+}
+.take .folio-note {
+  animation: none;
+}
+.take .folio-pin {
+  background-position: 50% 50%;
+  background-size:
+    calc(12.5vw + 8vw * var(--depart) + 6vw * var(--approach)) 100%,
+    100% calc(20% + 10% * var(--depart) + 15% * var(--approach)),
+    100% 100%;
+}
+/* Land the drawing on the workbench, then move into the toolroom. */
+.take .workspace {
+  transform-origin: 64% 45%;
+  transform: perspective(1600px) rotateX(calc(9deg * var(--approach)))
+    scale(calc(1 + 1.05 * var(--approach) * var(--approach) + 0.23 * var(--depart)));
+  opacity: clamp(0, calc(1.56 - var(--approach) * 2.2 - var(--depart) * 3.1), 1);
+}
+.take .crew {
+  z-index: 1;
+}
+.take .crew img {
+  transform: scale(calc(1.08 + 0.35 * var(--approach) + 0.18 * var(--depart)))
+    translateY(calc(3% - 6% * var(--travel)));
+}
+.take .reviews {
+  background:
+    linear-gradient(100deg, #0e2526f7, #142b2dde 66%, #1d3336cb),
+    url('/media/team.webp') 51% 45% / cover;
+}
+.take .reviews:before {
+  opacity: var(--legible);
+}
+.take .quote {
+  transform: scale(calc(1 - 0.13 * var(--approach) + 0.15 * var(--depart)));
+}
+.take .archive {
+  background: radial-gradient(ellipse at 71% 60%, #f8f3e7, #e1d8c7);
+}
+.take .leaves {
+  transform-origin: 50% 50%;
+  transform: scale(calc(1 + 0.92 * var(--approach) + 1.3 * var(--depart)))
+    translateX(calc(-12% * var(--approach) - 8% * var(--depart)))
+    rotate(calc(-11deg * var(--approach) + 7deg * var(--depart)));
+}
+.take .slots {
+  transform: rotateY(calc(-20deg + 35deg * var(--travel))) rotateX(calc(7deg + 14deg * var(--approach)))
+    scale(calc(1 + 0.32 * var(--approach) + 1.9 * var(--depart) * var(--depart)));
+}
+.take .slots i {
+  --lift: clamp(0, calc(2.3 * var(--approach) + 0.033 * var(--i) - 0.74), 1);
+  transform: translateY(calc(-6vh * var(--lift))) rotateX(calc(var(--lift) * 50deg));
+  opacity: calc(1 - var(--lift));
+}
+.take .pricing {
+  background: #102123;
+  isolation: isolate;
+}
+.take .pricing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #0a171aee, #0c1518bf),
+    url('/media/steel.webp') center/cover;
+  transform: scale(calc(1.03 + var(--approach) * 0.73 + var(--depart) * 0.18));
+}
+.take .company:after {
+  scale: calc(1 + 0.43 * var(--approach) + 0.36 * var(--depart));
+}
+.take .guides a {
+  --delay: 0;
+  transform: translateY(
+    calc((7svh + var(--delay) * 6svh) * var(--approach) - (17svh - var(--delay) * 5svh) * var(--depart))
+  );
+  opacity: clamp(0, calc(1.5 - 3.1 * var(--approach)), 1);
+}
+.take .guides a:nth-child(2) {
+  --delay: 1;
+}
+.take .guides a:nth-child(3) {
+  --delay: 2;
+}
+.take .guides img {
+  transform: scale(calc(1 + var(--approach) * 0.5 + var(--depart) * 0.3));
+}
+.take .faq {
+  border: 0;
+}
+.take .faq details {
+  translate: 0 calc(var(--approach) * 5svh);
+}
+.take .horizon img {
+  transform-origin: 55% 50%;
+  transform: scale(calc(1 + 0.78 * var(--approach)));
+}
+#outlook.in-transit .frame {
+  opacity: 1;
+  mask-image: linear-gradient(
+    174deg,
+    transparent calc(100% - 155% * var(--iris)),
+    black calc(150% - 155% * var(--iris))
+  );
+}
+@media (max-width: 760px) {
+  .take .spin {
+    transform-origin: 50% 50%;
+  }
+
+  .take .crew img {
+    transform: scale(calc(1.08 + 0.64 * var(--approach) + 0.55 * var(--depart)));
+  }
+  .take .cartography {
+    transform-origin: 84% 32%;
+    transform: scale(calc(1 + 0.65 * var(--approach) + 1.8 * var(--depart) * var(--depart)))
+      rotate(calc(5deg * var(--approach) - 3deg * var(--depart)));
+  }
+  #steel.in-transit .frame {
+    mask-image: radial-gradient(
+      ellipse farthest-corner at 80% 65%,
+      #000 calc(151% * var(--iris) - 46%),
+      transparent calc(151% * var(--iris))
+    );
+  }
+  .take .macro-shot > div {
+    margin-top: 18svh;
+  }
+}
+
+/* Separate the readable layers from the movement of the physical surfaces. */
+@media (min-width: 761px) {
+  .take .team-top {
+    position: relative;
+  }
+  .take .team-top .crew {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: inset(0 calc(47.62% * var(--legible)) 0 0);
+  }
+  .take .crew img {
+    width: 100%;
+    object-position: 50% 46%;
+    transform: translateX(calc(-23.81% * var(--legible)))
+      scale(calc(1.08 + 0.18 * var(--approach) + 0.06 * var(--depart)));
+  }
+  .take .team-copy {
+    grid-column: 2;
+    align-self: center;
+  }
+}
+.take .workspace :is(aside > *, .work-nav, .work-title, .work-panel > p, .work-bottom) {
+  opacity: var(--legible);
+}
+.take .work-panel .plot svg {
+  animation: none;
+  clip-path: inset(0 calc(var(--approach) * 100%) 0 0);
+}
+.take .manifest,
+.take .reviews .quote,
+.take .stack > p {
+  animation-fill-mode: backwards;
+}
+.take .crew figcaption {
+  animation: none;
+}
+.take .leaves {
+  opacity: clamp(0, calc(1.55 - var(--approach) * 1.34), 1);
+}
+.take .pilot-sample {
+  opacity: clamp(0, calc(1.7 - 3.5 * var(--approach)), 1);
+}
+.take .cartography {
+  overflow: hidden;
+}
+.take .flow .paths button {
+  opacity: var(--legible);
+}
+/* The guide shelf and questions share the same paper. Pan from one to
+   the other rather than dissolving dark text over another line of type. */
+@media (prefers-reduced-motion: no-preference) {
+  .site:not(.no-motion) #faq .frame {
+    opacity: 1;
+    transform: translateY(calc(var(--view) * var(--approach)));
+  }
+  .site:not(.no-motion) #faq .faq {
+    background: #fffdf7;
+  }
+  .site:not(.no-motion) #faq .faq > * {
+    opacity: 1;
+    translate: 0 calc(var(--depart) * -12svh);
+  }
+  .site:not(.no-motion) #resources .library {
+    transform: translateY(calc(-1 * var(--view) * var(--depart)));
+  }
+  .site:not(.no-motion) #resources .frame {
+    background: #fffdf7;
+  }
+  .site:not(.no-motion) #resources .library > :not(.guides) {
+    opacity: clamp(0, calc(1.3 - 2.8 * var(--approach)), 1);
+  }
+  .site:not(.no-motion) #workbench.in-transit .frame {
+    mask-image: radial-gradient(
+      ellipse farthest-corner at 62% 49%,
+      #000 calc(132% * var(--iris) - 31%),
+      transparent calc(132% * var(--iris))
+    );
+    opacity: clamp(0, calc(4 * var(--iris)), 1);
+  }
+  .site:not(.no-motion) #route.in-transit .frame,
+  .site:not(.no-motion) #pilot.in-transit .frame,
+  .site:not(.no-motion) #company.in-transit .frame {
+    opacity: 1;
+    mask-image: linear-gradient(
+      106deg,
+      transparent calc(100% - var(--iris) * 143%),
+      #000 calc(142% - var(--iris) * 143%)
+    );
+  }
+  .site:not(.no-motion) #pilot.in-transit .frame {
+    mask-image: linear-gradient(
+      14deg,
+      #000 calc(151% * var(--iris) - 49%),
+      transparent calc(151% * var(--iris))
+    );
+  }
+  .site:not(.no-motion) #solutions .frame {
+    opacity: clamp(0, calc(var(--iris) * 1.96), 1);
+  }
+}
